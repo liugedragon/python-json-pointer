@@ -212,6 +212,19 @@ class ComparisonTests(unittest.TestCase):
         # a pointer compares not-equal to objects of other types
         self.assertFalse(p1 == "/something/1/b")
 
+    def test_get_parts_does_not_change_pointer_when_list_is_modified(self):
+        pointer = JsonPointer('/a/b')
+        mapping = {pointer: 'value'}
+        original_hash = hash(pointer)
+
+        parts = pointer.get_parts()
+        parts.append('c')
+
+        self.assertEqual(pointer.path, '/a/b')
+        self.assertEqual(hash(pointer), original_hash)
+        self.assertEqual(mapping[pointer], 'value')
+        self.assertEqual(pointer.get_parts(), ['a', 'b'])
+
     def test_other_types_remain_unequal(self):
         for other in ["/a/b/c", None, 1, object()]:
             for left, right in [(self.ptr1, other), (other, self.ptr1)]:

@@ -314,9 +314,9 @@ class JsonPointer:
                                        "must be mapping/sequence or support __getitem__" % type(doc))
 
     def get_parts(self):
-        """Returns the list of the parts. For example, JsonPointer('/a/b').get_parts() == ['a', 'b']"""
+        """Returns a copy of the list of the parts. For example, JsonPointer('/a/b').get_parts() == ['a', 'b']"""
 
-        return self.parts
+        return self.parts.copy()
 
     def walk(self, doc, part):
         """ Walks one step in doc and returns the referenced part """
